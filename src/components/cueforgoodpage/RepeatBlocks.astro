@@ -1,0 +1,146 @@
+---
+import { client } from "../../../lib/contentful";
+import { documentToHtmlString } from '@contentful/rich-text-html-renderer';
+const { sectionName } = Astro.props;
+const response = await client.getEntries({
+  content_type: "cueForGoodPageRepeatBlocks",
+  "fields.sectionName": sectionName,
+  order: ["-sys.createdAt"],
+});
+
+const data = response.items;
+const testimonialsList = (data as any[]) || [];
+ const description1 = testimonialsList[0]?.fields?.description ? documentToHtmlString(testimonialsList[0].fields.description as any)  : "";
+ const Title1= testimonialsList[0]?.fields?.title;
+// console.log(description1);
+---
+<!-- industries section -->
+{
+  sectionName === "industries" && (
+    <ul class="industries-grid">
+      {testimonialsList.map((item) => {
+        const Title = item?.fields?.title;
+        const websiteLogo = item?.fields?.websiteLogo?.fields?.file?.url;
+
+        return (
+          <li class="industry-item">
+            <div class="industry-icon-wrapper">
+              {websiteLogo && (
+                <img
+                  class="industry-icon"
+                  src={`https:${websiteLogo}`}
+                  alt={Title}
+                  loading="lazy"
+                />
+              )}
+            </div>
+            {Title && <span class="industry-title">{Title}</span>}
+            
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
+
+<!-- our clients section -->
+
+{
+  sectionName === "ourclients" && (
+    
+    <div class="clients-slider-outer">
+      <div class="swiper clients-swiper">
+      <div class="swiper-wrapper11">
+      {testimonialsList.map((item,index) => {
+        // Extract data from individual reference items
+        const description = item?.fields?.description ? documentToHtmlString(item.fields.description as any)  : "";
+        const Title = item?.fields?.title;
+        const url = item?.fields?.url;
+        const clientName = item?.fields?.clientName;
+        const websiteLogo = item?.fields?.websiteLogo?.fields?.file?.url;
+        const websiteLogoalt = item?.fields?.websiteLogo?.fields?.title;
+
+        return (
+            <div 
+              class={`swiper-slide client-slide ${index === 0 ? 'active-client' : ''}`}
+              data-title={Title}
+            >
+              <div class="logo-card">
+                {url && (
+                  <a 
+                    href={url} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    class="external-link-icon" 
+                    aria-label={`Visit ${Title} website`}
+                    onclick="event.stopPropagation();"
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                  </a>
+                )}
+                <img src={websiteLogo} alt={Title} loading="lazy" class="client-logo" />
+              </div>
+              <div class="client-details-box">
+              <h4 class="client-active-title1" id="active-client-title1">
+                {Title}
+              </h4>
+              <div class="client-active-desc1" id="active-client-desc1" set:html={description} />
+              
+            </div>
+            </div>
+            
+        );
+      })}
+      </div>
+        <button class="client-arrow client-prev" aria-label="Previous Slide">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="client-arrow client-next" aria-label="Next Slide">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+     
+    
+  )
+}
+
+<!-- Client Testimonials section -->
+{
+  sectionName === "clienttestimonials" && (
+    <div class="testimonials-grid">
+      {testimonialsList.map((item) => {
+         const description = item?.fields?.description ? documentToHtmlString(item.fields.description as any)  : "";
+        const Title = item?.fields?.title;
+        const url = item?.fields?.url;
+        const clientName = item?.fields?.clientName;
+        const websiteLogo = item?.fields?.websiteLogo?.fields?.file?.url;
+        const websiteLogoalt = item?.fields?.websiteLogo?.fields?.title;
+
+        return (
+          <div class="test-block">
+            <div class="client-logo-wrapper">
+              <img src={websiteLogo} alt={Title} class="client-logo" />
+            </div>
+            <div class="quote-text" id="active-client-desc1" set:html={description} />
+            
+            {Title && (
+              <a href={url} target="_blank" rel="noopener noreferrer" class="client-link">
+                {Title}
+              </a>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  )
+}
