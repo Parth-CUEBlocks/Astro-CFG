@@ -1,0 +1,59 @@
+---
+// src/components/Testimonials.astro
+import { client } from "../../../lib/contentful"; 
+import { documentToHtmlString } from '@contentful/rich-text-html-renderer';
+
+const response = await client.getEntries({
+  content_type: "cueForGoodCertifications",
+  order: ["-sys.createdAt"],
+});
+
+// 1. Get the fields from the first entry
+const data = response.items;
+
+// 2. Access the 'testmonials' reference field (using the API schema's spelling)
+const certs1 = (data as any[]) || [];
+//console.log(certs1);
+
+
+---
+
+<section class="certifications-section" id="certifications-section" tabindex="-1">
+    <div class="cert-container">
+      <h2 class="cert-heading">eCommerce Agency for brands certified as:</h2>
+
+      <div class="cert-grid" role="tablist" aria-label="Brand Certifications">
+        {certs1.map((cert, index) => {
+           const descriptionText = cert?.descriptionText ? documentToHtmlString(cert.descriptionText as any)  : "";
+          const name = cert?.fields?.name;
+          const text = cert?.fields?.text;
+          const websiteLogo = cert?.fields?.logo?.fields?.file?.url;
+         return (
+          <button
+            type="button"
+            class={`cert-card ${index === 0 ? 'active' : ''}`}
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls="cert-detail-panel"
+            id={`tab-${cert.id}`}
+            data-title={name}
+            data-text={text}
+          >
+            <div class="cert-icon-wrapper">
+              <img src={websiteLogo} alt={name} class="cert-logo" />
+            </div>
+            <span class="cert-name">{name}</span>
+          </button>
+          );
+        })}
+      </div>
+
+      <div class="cert-detail-box" id="cert-detail-panel" role="tabpanel" aria-labelledby="tab-b-corps" aria-live="polite">
+        <h3 class="cert-detail-title" id="cert-detail-title">{certs1[0]?.fields?.name}</h3>
+        <div class="cert-detail-text" id="cert-detail-text">{certs1[0]?.fields?.text}</div>
+      </div>
+
+      <hr class="cert-divider" />
+    </div>
+  </section>
+

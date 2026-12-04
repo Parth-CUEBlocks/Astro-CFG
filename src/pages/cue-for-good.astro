@@ -1,103 +1,41 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/cue-for-good.less';
+import {client} from "../../lib/contentful"; 
+import Certifications from '../components/cueforgoodpage/Certifications.astro';
+import { documentToHtmlString } from '@contentful/rich-text-html-renderer';
+
+import { getSeoMetadata } from '../../lib/seo';
+const { title, description } = await getSeoMetadata(Astro.url.pathname, {
+  title: "Ecommerce Agency helping B Corps & Brands use Business as a Force for Good",
+  description: "We leverage eCommerce for Purpose. If you're a B Corp, or your initiatives resonate with health, zero waste, ethical sourcing, & planet-positive values, let's work together to amplify your online presence.",
+});
+
+const response =await client.getEntries({
+  content_type: "cueForGoodPageContent"
+});
+
+const data = response.items[0].fields;
+const services = data?.servicesWeOfferList as any [] || [];
+const impactDescription = data?.impactDescription ? documentToHtmlString(data.impactDescription as any)  : "";
+const servicesWeOfferDetails = data?.servicesWeOfferDetails ? documentToHtmlString(data.servicesWeOfferDetails as any)  : "";
+ //console.log("Cue for Good Page Data:", data);
+
+//////////////////////////////////////////////////////////////////////////////
 
 import heroVideo from '../assets/page.cue-for-good/video-cfg.mp4';
-import defaultCertLogo from '../assets/page.cue-for-good/b-corp.png';
-import cfgPageIcon1 from '../assets/page.cue-for-good/cfg-page-icon1.svg';
 import cfgLogo from '../assets/cfg-logo.svg';
 import OurClients from '../components/OurClients.astro';
 
-import learningRX from '../assets/page.cue-for-good/learningRX.png';
+import ServiceOurApproach from '../components/servicepage/ServiceOurApproach.astro';
+import RepeatBlocks from '../components/cueforgoodpage/RepeatBlocks.astro';
+import Contactblocks from '../components/Contactblocks.astro';
+import ServiceHeroSection from '../components/servicepage/ServiceHeroSection.astro';
 
-const certs = [
-  {
-    id: 'b-corps',
-    name: 'B Corp',
-    text: 'Certified B Corporations are businesses that meet the highest standards of verified social and environmental performance, public transparency, and legal accountability to balance profit and purpose.'
-  },
-  {
-    id: '1-percent',
-    name: '1% for the Planet',
-    text: 'Members donate at least 1% of annual sales to environmental non-profits to assist in tackling our planet’s most pressing environmental issues.'
-  },
-  {
-    id: 'climate-neutral',
-    name: 'Climate Neutral',
-    text: 'Climate Neutral Certified brands measure, reduce, and offset all carbon emissions, taking immediate accountability for their greenhouse gas footprint.'
-  },
-  {
-    id: 'fair-trade',
-    name: 'Fair Trade Certified',
-    text: 'Fair Trade Certified products ensure sustainable livelihoods, safe working conditions, and fair prices for farmers and workers globally.'
-  }
-];
-
-const industries = [
-  { title: 'Health, Wellness & Nutrition' },
-  { title: 'Biohacking' },
-  { title: 'Farm to Table' },
-  { title: 'Zero Waste' },
-  { title: 'Vegan & Cruelty-Free' },
-  { title: 'Clean Energy & Environment' },
-  { title: 'Ethical & Sustainably sourced products/services' },
-  { title: 'Startups with innovative solutions to world problems' }
-];
-
-const services = [
-  'Shopify',
-  'Magento',
-  'Woo/WordPress',
-  'Core PHP',
-  'Creative Design',
-  'Organic Search/SEO',
-  'Paid Advertising',
-  'Content Services',
-  'Conversion Rate Optimization',
-  'Email Marketing',
-  'Analytics'
-];
-
-const testimonials = [
-  {
-    logo: learningRX?.src || cfgPageIcon1.src,
-    logoAlt: 'AllThatGrows Logo',
-    quote: "“The website design is phenomenal, and customers constantly rave about the packaging and design. Customers also like the functionality, which is something that's helped set our business apart from competitors. Their company is value driven, and their employees and customers come first. I'm very happy with them. Any customer of theirs shouldn't have any trouble. In terms of our PPC and comparison shopping campaigns, they're doing exceptionally well. We're happy with where we're at with them. We're receiving the same high quality deliverables, but at lower rates than those offered in Silicon Valley.”",
-    linkText: 'AllThatGrows.in',
-    url: 'https://www.allthatgrows.in'
-  },
-  {
-    logo: learningRX?.src || cfgPageIcon1.src,
-    logoAlt: 'Badabon Harvest Logo',
-    quote: "“I found their pure professionalism and passion for doing what they believe is best for the client to be most impressive. They went above and beyond what we initially thought they'd be doing. I've never seen this level of professionalism in other developers I've worked with. That was very impressive, and I'd recommend them to everyone just for this.”",
-    linkText: 'BadabonHarvest.bio',
-    url: 'https://badabonharvest.bio'
-  },
-  {
-    logo: learningRX?.src || cfgPageIcon1.src,
-    logoAlt: 'LearningRx Logo',
-    quote: "“We have worked with CueForGood and have done probably hundreds of projects with them. We have been consistently impressed with their professionalism, reliability, quality of work and extensive expertise in a wide span of technologies and services. LearningRx is a Franchise system with more than 70 Franchised locations, and CueForGood has helped us meet the many demands and challenges of building a technology infrastructure to support multiple locations.\n\nAs we bring new ideas and technology demands to the table, they are consistently able to take on new challenges with ease and expertise. They consistently deliver work on-time, on-budget and with the highest levels of quality.\n\nIn addition, CueForGood is a pleasure to work with as a team—they are friendly, easy to communicate with, highly professional and have the highest level of work ethics and values. I highly recommend CueForGood!.”",
-    linkText: 'LearningRx.com',
-    url: 'https://www.learningrx.com'
-  },
-  {
-    logo: learningRX?.src || cfgPageIcon1.src,
-    logoAlt: 'Ansel & Ivy Logo',
-    quote: "“Their technical competence is strong. If you present them with a broad or specific idea around a feature that you want to be developed, they have a keen ability to go and find solutions to that problem. That was refreshing for us because we didn't have the time to go and show them how a feature should be implemented. Their team was able to execute solutions based on our ideas. Overall, we're happy with what CueForGood did. We asked them to build a complex e-commerce platform with a lot of rules. They delivered a product that was not only to specification but also went above and beyond.”",
-    linkText: 'AnselAndIvy.com',
-    url: 'https://anselandivy.com'
-  },
-  {
-    logo: learningRX?.src || cfgPageIcon1.src,
-    logoAlt: 'DAO Labs Logo',
-    quote: "“They're a great group to work with for precision, speed, and affordability. They are a tremendous value for what they provide, and they're typically pretty fast. That's why we continue to work with them. Their CEO & founder was very passionate about our company and our product, and there was pretty strong chemistry from that perspective. He was very complimentary of the brand and demonstrated an incredible enthusiasm and motivation to help us achieve our goals.”",
-    linkText: 'Mydaolabs.com',
-    url: 'https://mydaolabs.com'
-  }
-];
 ---
 
-<Layout title="Shopify Agency for B Corps & Purpose-Driven Brands | CueForGood">
+<Layout title={title} description={description} pageClass="nofooter-blog">
+<div class="cueforgood-page">
   <section class="cue-hero banner_cb" aria-label="Hero">
     <div class="video-container" aria-hidden="true">
       <video autoplay muted loop playsinline class="background-video">
@@ -123,79 +61,38 @@ const testimonials = [
       </span>
     </div>
   </section>
-
-  <section class="certifications-section" id="certifications-section" tabindex="-1">
-    <div class="cert-container">
-      <h2 class="cert-heading">eCommerce Agency for brands certified as:</h2>
-
-      <div class="cert-grid" role="tablist" aria-label="Brand Certifications">
-        {certs.map((cert, index) => (
-          <button
-            type="button"
-            class={`cert-card ${index === 0 ? 'active' : ''}`}
-            role="tab"
-            aria-selected={index === 0 ? "true" : "false"}
-            aria-controls="cert-detail-panel"
-            id={`tab-${cert.id}`}
-            data-title={cert.name}
-            data-text={cert.text}
-          >
-            <div class="cert-icon-wrapper">
-              <img src={defaultCertLogo.src} alt={cert.name} class="cert-logo" />
-            </div>
-            <span class="cert-name">{cert.name}</span>
-          </button>
-        ))}
-      </div>
-
-      <div class="cert-detail-box" id="cert-detail-panel" role="tabpanel" aria-labelledby="tab-b-corps" aria-live="polite">
-        <h3 class="cert-detail-title" id="cert-detail-title">{certs[0].name}</h3>
-        <p class="cert-detail-text" id="cert-detail-text">{certs[0].text}</p>
-      </div>
-
-      <hr class="cert-divider" />
-    </div>
-  </section>
+  <Certifications/>
 
   <section class="ethos-section" aria-label="Our Ethos">
     <div class="ethos-container">
       <h2 class="ethos-heading">
-        CueForGood is driven by the ethos of 'service' & making a positive impact in this world.
+        {data.imapctHeading && data.imapctHeading}
       </h2>
-      <p class="ethos-text">
-        As part of the 'Cue for Good' initiative, we consciously work with brands, companies, eCommerce businesses, start-ups as well as purpose-driven organizations that care about making more than just mere profits.
-      </p>
+      <div class="ethos-text" set:html={impactDescription} />
     </div>
   </section>
-
+  <div class="cueforgoodpage-ourapproch">
+    <div class="cfg-shopify-inner-container">
+      <h2>The entities we serve as part of CueForGood, fall under three broad categories:</h2>
+      <ServiceOurApproach />
+    </div>
+  </div>
   <section class="industries-section" aria-label="Industries We Serve">
     <div class="industries-container">
       <h2 class="industries-heading">
         We aim to be the wind in the sails of socially-responsible companies that offer products and services in any of the following industries:
       </h2>
-
-      <ul class="industries-grid">
-        {industries.map((item) => (
-          <li class="industry-item">
-            <div class="industry-icon-wrapper">
-              <img src={cfgPageIcon1.src} alt="" class="industry-icon" aria-hidden="true" />
-            </div>
-            <span class="industry-title">{item.title}</span>
-          </li>
-        ))}
-      </ul>
+      <RepeatBlocks sectionName="industries" />
+      <Contactblocks color="#e1f0ff" title="Make us part of the impact" description="Please share details of your story & project requirements" />
+      <ServiceHeroSection/>
     </div>
   </section>
+  
 
   <section class="services-section service_weoffer" aria-label="Services We Offer">
     <div class="services-container container">
-      <h2 class="heading-cb">Services we offer</h2>
-      <h6 class="services-subtitle">
-        Empowering the altruists to have a greater impact by leveraging digital & eCommerce
-      </h6>
-      <p class="services-intro">
-        As an eCommerce Agency, we offer the following areas of expertise.
-      </p>
+     {data?.servicesWeOffer && <h2 class="heading-cb">{data?.servicesWeOffer}</h2>}
+      <div class="services-details" set:html={servicesWeOfferDetails} />
 
       <div class="services-content-wrapper">
         <div class="services-logo-col">
@@ -218,30 +115,19 @@ const testimonials = [
     </div>
   </section>
 
+
   <OurClients/>
 
   <section class="testimonials-section" aria-label="Client Testimonials">
     <div class="testimonials-container">
       <h2 class="heading-cb">Client Testimonials</h2>
       <h6 class="testimonials-subtitle">Some good words</h6>
-
-      <div class="testimonials-grid">
-        {testimonials.map((item) => (
-          <div class="test-block">
-            <div class="client-logo-wrapper">
-              <img src={item.logo} alt={item.logoAlt} class="client-logo" />
-            </div>
-            <p class="quote-text">{item.quote}</p>
-            {item.linkText && (
-              <a href={item.url} target="_blank" rel="noopener noreferrer" class="client-link">
-                {item.linkText}
-              </a>
-            )}
-          </div>
-        ))}
-      </div>
+        <RepeatBlocks sectionName="clienttestimonials" />
+        <Contactblocks color="#eae7ff" title="Make us part of the impact" description="Please share details of your story & project requirements" />
     </div>
   </section>
+  
+</div>
 </Layout>
 
 <script>
