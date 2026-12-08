@@ -165,6 +165,26 @@
     @media (max-width: 767px) {
       padding-bottom: 50px;
     }
+    .ethical_Organizations {
+      h3{
+        color:#e0e5ec;
+        margin-bottom: 20px;
+        font-size: 34px;
+        @media (max-width: 767px) {
+        font-size: 24px;
+        }
+      }
+      p,li{
+        color:#aab3c0;
+        margin-bottom: 10px;
+      }
+      ul {
+          padding-left: 15px;
+          li{
+            margin-bottom: 10px;
+          }
+      }
+    }
   }
   @media (max-width: 767px) {
     .cfg-hero-title {
@@ -217,6 +237,14 @@
     text-align: center;
     transition: transform 0.2s ease-in-out;
     transform: scale(1);
+    ul{
+      padding-top: 15px;
+      padding-left: 15px;
+      text-align: left;
+      li{
+        padding-bottom: 7px;
+      }
+    }
 }
 .cfg-approach-card:hover {
   transform: scale(1.05);
@@ -467,6 +495,12 @@
      }
   }
   .description-data{
+    p a{
+      color:#aab3c0;
+    }
+    p+p{
+      margin-top: 20px;
+    }
     ul + p{
       margin-top: 20px;
     }
