@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/services.less';
+
+import { getSeoMetadata } from '../../lib/seo';
+import ServiceHeroSection from '../components/servicepage/ServiceHeroSection.astro';
+import Serviceblock from '../components/servicepage/Serviceblock.astro';
+import ServiceOurApproach from '../components/servicepage/ServiceOurApproach.astro';
+
+const { title, description } = await getSeoMetadata(Astro.url.pathname, {
+  title: "Email Marketing & Automation for Certified B Corps & Purpose Driven Brands",
+  description: "Engage and inspire with CueForGood' email marketing. Our team crafts compelling email narratives for sustainable, vegan, and purpose-driven brands, ensuring meaningful interactions with your audience.",
+});
+---
+
+<Layout title={title} description={description} pageClass="nofooter-blog nofooter-testimonial">
+  <div class="cfg-shopify-outer-wrapper service-innerpages email-marketing-page"> 
+    <div class="cfg-shopify-inner-container">
+      <ServiceHeroSection/>
+      <ServiceOurApproach/>
+      <section class="cfg-services-section">
+        <Serviceblock/>
+
+      </section>
+
+
+    </div>
+  </div>
+</Layout>

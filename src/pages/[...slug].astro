@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/services.less';
+import { client } from '../../lib/contentful';
+import { getSeoMetadata } from '../../lib/seo';
+import ServiceHeroSection from '../components/servicepage/ServiceHeroSection.astro';
+import Serviceblock from '../components/servicepage/Serviceblock.astro';
+import ServiceOurApproach from '../components/servicepage/ServiceOurApproach.astro';
+
+// Creates a service page for every "shopifyPageTopSection" entry in Contentful.
+// Pages that already exist as files in src/pages take priority over this route.
+export async function getStaticPaths() {
+  const res = await client.getEntries({
+    content_type: 'shopifyPageTopSection',
+    select: ['fields.pageUrl'],
+    limit: 1000,
+  });
+  return res.items
+    .map((item: any) => String(item.fields.pageUrl || '').replace(/^\/|\/$/g, ''))
+    .filter(Boolean)
+    .map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const { title, description } = await getSeoMetadata(Astro.url.pathname);
+const pageClass = `${slug?.split('/').pop()}-page`;
+---
+
+<Layout title={title} description={description} pageClass="nofooter-blog nofooter-testimonial">
+  <div class={`cfg-shopify-outer-wrapper service-innerpages ${pageClass}`}>
+    <div class="cfg-shopify-inner-container">
+      <ServiceHeroSection/>
+      <ServiceOurApproach/>
+      <section class="cfg-services-section">
+        <Serviceblock/>
+      </section>
+    </div>
+  </div>
+</Layout>
