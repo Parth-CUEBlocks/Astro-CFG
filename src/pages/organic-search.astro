@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/services.less';
+
+import { getSeoMetadata } from '../../lib/seo';
+import ServiceHeroSection from '../components/servicepage/ServiceHeroSection.astro';
+import Serviceblock from '../components/servicepage/Serviceblock.astro';
+import ServiceOurApproach from '../components/servicepage/ServiceOurApproach.astro';
+
+const { title, description } = await getSeoMetadata(Astro.url.pathname, {
+  title: "SEO Services for B Corps & Purpose-Led Brands | CueForGood",
+  description: "Drive organic growth with values-aligned SEO strategies built for impact-driven brands. CueForGood helps B Corps and purpose-led businesses grow visibility and search performance.",
+});
+---
+
+<Layout title={title} description={description} pageClass="nofooter-blog nofooter-testimonial">
+  <div class="cfg-shopify-outer-wrapper service-innerpages organicsearch-page"> 
+    <div class="cfg-shopify-inner-container">
+      <ServiceHeroSection/>
+      <ServiceOurApproach/>
+      <section class="cfg-services-section">
+        <Serviceblock/>
+
+      </section>
+
+
+    </div>
+  </div>
+</Layout>
