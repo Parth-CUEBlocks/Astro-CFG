@@ -1,0 +1,53 @@
+---
+// src/components/Testimonials.astro
+import { client } from "../../../lib/contentful"; 
+import { documentToHtmlString } from '@contentful/rich-text-html-renderer';
+
+const rawPath = Astro.url.pathname;
+const currentUrl = rawPath.replace(/\/$/, '') || '/';
+
+const responsetitle = await client.getEntries({
+  content_type: "shopifyPageTopSection",
+  'fields.pageUrl': currentUrl,
+});
+const data1 = responsetitle.items[0]?.fields?.ourApproachHeading as any ;
+
+const response = await client.getEntries({
+  content_type: "ourApproachShopifyPage",
+  'fields.pageUrl': currentUrl,
+  order: ["-sys.createdAt"],
+});
+const data = response.items;
+const approach = (data as any[]) || [];
+  //  console.log(data1);
+---
+      <section class="bcorp-midd home">
+        <div class="container">
+          <h2>You are in Good Company</h2>
+          
+        <div class="mid-imgs">
+          {approach.map((item)=>{
+            const title = item.fields?.heading;
+            const link = item.fields?.link;
+            const Image = item.fields?.image as any;
+            const ImageURL = Image?.fields?.file?.url;
+            const altText = Image?.fields?.title || "Service Image";
+            const description = item.fields?.description ? documentToHtmlString(item.fields.description as any)  : "";
+            
+            return(
+              <div class="hero-company-card">
+                 {ImageURL &&
+                 <a class="bcorp-midd-img" href={link} target="_blank" rel="noopener noreferrer">
+                  <img src={`https:${ImageURL}`} alt={altText} class="showcase-img" />
+                  </a>
+                  }
+               
+              </div>
+            )
+          })}
+
+        </div>
+        </div>
+      </section>
+
+

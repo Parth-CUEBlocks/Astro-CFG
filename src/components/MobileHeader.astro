@@ -49,7 +49,7 @@ const currentPath = Astro.url.pathname;
       <div class="mobile-nav-menu">
         <a href="/cue-for-good" class={`nav-link ${isNavActive(currentPath, '/cue-for-good') ? 'active' : ''}`} aria-current={isNavActive(currentPath, '/cue-for-good') ? 'page' : undefined}>Cue for Good</a>
         <a href="/team" class={`nav-link ${isNavActive(currentPath, '/team') ? 'active' : ''}`} aria-current={isNavActive(currentPath, '/team') ? 'page' : undefined}>Team</a>
-        <div class={`nav-link nav-header-item ${isNavActive(currentPath, '/services') ? 'active' : ''}`}>Services</div>
+        <a href="/services" class={`nav-link  ${isNavActive(currentPath, '/services') ? 'active' : ''}`}>Services</a>
 
         <!-- Services Sub-navigation Links -->
         <div class="sub-services-list">

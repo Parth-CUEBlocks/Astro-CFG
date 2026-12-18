@@ -6,14 +6,13 @@
    1. Brand Purpose Viewport Style Configuration (Hero Area)
    ========================================================================== */
 .cfg-purpose-viewport {
-  background-color: #171c28;
-  min-height: 100vh;
+  background-color: #141924;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 4rem 1.5rem;
+  padding: 160px 2rem 70px;
   font-family: lato, system-ui, sans-serif;
 
   .cfg-graphic-cube {
@@ -84,8 +83,8 @@
 
     @media (min-width: 768px) {
       font-size: 36px;
-      line-height: 1.25;
-      margin-bottom: 60px;
+        line-height: 1.4;
+        margin-bottom: 15px;
     }
   }
 
@@ -127,12 +126,81 @@
       }
     }
   }
+}
 
-  @media (min-width: 768px) {
-    min-height: 100vh;
-    padding: 6rem 2rem;
+.hero-Subdetails {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: 'Montserrat', sans-serif;
+    @media (max-width:767px){
+      display: inline-block;
+    }
+     h4 {
+    color: #e0e5ec;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 130%;
+    @media (max-width:767px){
+        font-size: 15px;
+      line-height: 160%;
+      display: inline-block;
+    }
   }
 }
+.linebreak-1 {
+    background-color: #434d64;
+    display: block;
+    height: 1px;
+    margin: 25px auto 30px;
+    max-width: 528px;
+    width: 100%;
+}
+.hero-geoaudit {
+    color: #e0e5ec;
+    font-size: 18px;
+    font-weight: 400;
+    font-family: 'Montserrat', sans-serif;
+     a {
+    border-bottom: 1px solid #028a0f;
+    color: #028a0f;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    }
+}
+.bcorp-midd {
+    background: #171c28;
+    padding: 80px 0;
+    text-align: center;
+    @media (max-width:767px){
+      padding-bottom: 40px;
+    }
+     h2 {
+    font-size: 24px;
+    color: #e0e5ec;
+    }
+    .mid-imgs {
+    align-items: center;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    padding-top: 35px;
+    @media (max-width:767px){
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    img{
+      max-height: 36px;
+    }
+  }
+  .container {
+    max-width: 1320px;
+    padding: 0 15px;
+    margin: 0 auto;
+  }
+}
+
 
 /* ==========================================================================
    2. Client Logo Ticker Section
@@ -626,8 +694,7 @@ span.swiper-pagination-bullet.swiper-pagination-bullet-active {
 
 @media(max-width: 767px){
   .cfg-purpose-viewport {
-    min-height: 40vh;
-    padding: 140px 15px 0;
+    padding: 134px 15px 60px
   }
   .block-homepage{
     top: -12%;
@@ -635,8 +702,8 @@ span.swiper-pagination-bullet.swiper-pagination-bullet-active {
     width:110px
   }
   .cfg-purpose-viewport .cfg-statement-headline{
-    margin-bottom: 65px;
-    font-size: 20px;
+    font-size: 24px;
+    margin-bottom: 20px;
   }
   .cfg-overview-viewport .cfg-overview-container{
     padding: 0;

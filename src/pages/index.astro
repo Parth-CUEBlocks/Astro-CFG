@@ -10,6 +10,7 @@ import Whoweare from '../components/homepage/Whoweare.astro';
 import Homecasestudy from '../components/homepage/Homecasestudy.astro';
 import Homepageblogs from '../components/homepage/Homepageblogs.astro';
 import { getSeoMetadata } from '../../lib/seo';
+import HomepageGoodcompany from '../components/servicepage/HomepageGoodcompany.astro';
 
 const { title, description } = await getSeoMetadata(Astro.url.pathname, {
   title: "CueForGood | eCommerce Agency for B Corps, Sustainable & Purpose Driven Brands",
@@ -20,6 +21,7 @@ const { title, description } = await getSeoMetadata(Astro.url.pathname, {
 <Layout title={title} description={description}>
   
   <HomepageHero/>
+  <HomepageGoodcompany/>
   <Whoweare/>
   <Homecasestudy/>
   <!-- <Testimonials /> -->

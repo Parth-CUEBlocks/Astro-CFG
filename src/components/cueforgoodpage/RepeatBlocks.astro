@@ -50,7 +50,7 @@ const testimonialsList = (data as any[]) || [];
     
     <div class="clients-slider-outer">
       <div class="swiper clients-swiper">
-      <div class="swiper-wrapper11">
+      <div class="swiper-wrapper">
       {testimonialsList.map((item,index) => {
         // Extract data from individual reference items
         const description = item?.fields?.description ? documentToHtmlString(item.fields.description as any)  : "";

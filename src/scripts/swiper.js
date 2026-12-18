@@ -101,10 +101,10 @@ export function initSliders() {
       activeSlide.classList.add('active-client');
 
       const title = activeSlide.getAttribute('data-title') || '';
-      const desc = activeSlide.getAttribute('data-description') || '';
+      const slideDesc = activeSlide.querySelector('.client-active-desc1');
 
       if (titleEl) titleEl.textContent = title ? `${title}:` : '';
-      if (descEl) descEl.textContent = desc;
+      if (descEl) descEl.innerHTML = slideDesc ? slideDesc.innerHTML : '';
     }
 
     const clientSwiper = new Swiper('.clients-swiper', {
