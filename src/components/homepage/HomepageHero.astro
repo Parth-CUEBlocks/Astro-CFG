@@ -1,5 +1,6 @@
 ---
 import {client} from "../../../lib/contentful"; 
+import { documentToHtmlString } from '@contentful/rich-text-html-renderer';
 import small from '../../assets/homeicon.svg';
 // import HeroData from "../components/Herodata";
 import block from '../../assets/block.svg';
@@ -9,6 +10,9 @@ const response =await client.getEntries({
 });
 
 const data = response.items[0].fields;
+const Subdetails = data?.heroBannerSubDetails ? documentToHtmlString(data.heroBannerSubDetails as any)  : "";
+const thirdparagraph = data?.heroBannerThirdParagraph ? documentToHtmlString(data.heroBannerThirdParagraph as any)  : "";
+
 
 ---
 
@@ -16,18 +20,15 @@ const data = response.items[0].fields;
 <section class="cfg-purpose-viewport">
   
     <div class="cfg-purpose-container">
-      <p class="cfg-statement-eyebrow desk-h">
-        <span class="cfg-quote-symbol">“</span>{data.subTitle}<span class="cfg-quote-symbol">”</span>
-      </p>
+      
       <h1 class="cfg-statement-headline">
         {data.mainTitle}
       </h1>
-      <div class="cfg-experience-row">
-        <span class="cfg-experience-badge">{data.belowDetails}</span>
-        <span ><img src={small.src} alt="Small Icon" /></span>
-        <span class="cfg-experience-badge">{data.experts}</span>
-      </div>
-      <div class="block-homepage"><img src={block.src} alt="Block Icon" /></div>
+      <div class="hero-Subdetails" set:html={Subdetails} />
+      <span class="linebreak-1"></span>
+      <div class="hero-geoaudit" set:html={thirdparagraph} />
+      
+      
     </div> 
   </section>
   
