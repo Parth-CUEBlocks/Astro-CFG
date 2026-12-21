@@ -92,11 +92,9 @@ export function initSliders() {
     const titleEl = document.getElementById('active-client-title');
     const descEl = document.getElementById('active-client-desc');
 
-    function updateActiveClient(swiper) {
-      swiper.slides.forEach((s) => s.classList.remove('active-client'));
-
-      const activeSlide = swiper.slides[swiper.activeIndex];
+    function setActiveClient(swiper, activeSlide) {
       if (!activeSlide) return;
+      swiper.slides.forEach((s) => s.classList.remove('active-client'));
 
       activeSlide.classList.add('active-client');
 
@@ -107,50 +105,89 @@ export function initSliders() {
       if (descEl) descEl.innerHTML = slideDesc ? slideDesc.innerHTML : '';
     }
 
+    // How many logos the arrows / dots move at once (5 on desktop, 3 on tablet, 1 on mobile).
+    // Swiper itself moves 1 at a time (slidesPerGroup: 1) so a clicked logo can be moved
+    // to the first position; paging by 5 is handled here.
+    const getStep = (swiper) => {
+      const perView = swiper.params.slidesPerView;
+      return perView === 'auto' ? 1 : Math.max(1, Math.floor(perView));
+    };
+
+    const paginationEl = document.querySelector('.clients-pagination');
+
+    function renderClientPagination(swiper) {
+      if (!paginationEl) return;
+      const step = getStep(swiper);
+      const total = swiper.slides.length;
+      const pages = Math.ceil(total / step);
+      const current = Math.floor(swiper.realIndex / step);
+
+      if (paginationEl.children.length !== pages) {
+        paginationEl.innerHTML = '';
+        for (let i = 0; i < pages; i++) {
+          const bullet = document.createElement('button');
+          bullet.type = 'button';
+          bullet.className = 'swiper-pagination-bullet';
+          bullet.setAttribute('aria-label', `Go to slide ${i + 1}`);
+          bullet.addEventListener('click', () => {
+            swiper.slideToLoop(Math.min(i * getStep(swiper), total - 1));
+          });
+          paginationEl.appendChild(bullet);
+        }
+      }
+
+      Array.from(paginationEl.children).forEach((b, i) => {
+        b.classList.toggle('swiper-pagination-bullet-active', i === current);
+      });
+    }
+
     const clientSwiper = new Swiper('.clients-swiper', {
-      modules: [Navigation, Pagination, Autoplay, A11y],
+      modules: [A11y],
       loop: true,
       centeredSlides: true,
       slidesPerView: 'auto',
+      slidesPerGroup: 1,
       spaceBetween: 0,
-      navigation: {
-        nextEl: '.client-next',
-        prevEl: '.client-prev',
-      },
-      pagination: {
-        el: '.clients-pagination',
-        clickable: true,
-      },
       breakpoints: {
         768: {
           slidesPerView: 3,
           centeredSlides: false,
-          slidesPerGroup: 1,
         },
         992: {
           slidesPerView: 5,
           centeredSlides: false,
-          slidesPerGroup: 1,
         },
       },
       on: {
         init: function () {
-          updateActiveClient(this);
+          setActiveClient(this, this.slides[this.activeIndex]);
+          renderClientPagination(this);
         },
+        // The logo in the first position is always the selected one
         slideChange: function () {
-          updateActiveClient(this);
+          setActiveClient(this, this.slides[this.activeIndex]);
+          renderClientPagination(this);
+        },
+        breakpoint: function () {
+          renderClientPagination(this);
         },
       },
     });
 
+    const total = clientSwiper.slides.length;
+    document.querySelector('.client-next')?.addEventListener('click', () => {
+      clientSwiper.slideToLoop((clientSwiper.realIndex + getStep(clientSwiper)) % total);
+    });
+    document.querySelector('.client-prev')?.addEventListener('click', () => {
+      clientSwiper.slideToLoop((clientSwiper.realIndex - getStep(clientSwiper) + total) % total);
+    });
+
+    // Clicking a logo moves it to the first position and shows its details
     clientsContainer.addEventListener('click', (e) => {
       const slide = e.target.closest('.client-slide');
-      if (slide && clientSwiper) {
-        const slideIndex = Array.from(clientSwiper.slides).indexOf(slide);
-        if (slideIndex !== -1) {
-          clientSwiper.slideTo(slideIndex);
-        }
-      }
+      if (!slide || e.target.closest('a')) return;
+      const realIndex = parseInt(slide.getAttribute('data-swiper-slide-index'), 10);
+      if (!Number.isNaN(realIndex)) clientSwiper.slideToLoop(realIndex);
     });
   }
 
