@@ -1,0 +1,64 @@
+---
+// src/components/Testimonials.astro
+import { client } from "../../../lib/contentful"; 
+import { documentToHtmlString } from '@contentful/rich-text-html-renderer';
+
+const rawPath = Astro.url.pathname;
+const currentUrl = rawPath.replace(/\/$/, '') || '/';
+
+const responsetitle = await client.getEntries({
+  content_type: "shopifyPageTopSection",
+  'fields.pageUrl': currentUrl,
+});
+const data1 = responsetitle.items[0]?.fields?.ourApproachHeading as any ;
+
+const response = await client.getEntries({
+  content_type: "ourApproachShopifyPage",
+  'fields.pageUrl': currentUrl,
+  order: ["-sys.createdAt"],
+});
+const data = response.items;
+const approach = (data as any[]) || [];
+  //  console.log(data1);
+---
+      <section class="cfg-career-culture-block">
+
+        <div class="main-heading text-center">
+          <h2 class="cfg-career-subheading">{data1?.fields?.title}</h2>
+          {data1?.fields?.description && <p class="cfg-career-culture-description">{data1?.fields?.description}</p>}
+        </div>
+
+        <div class="career-slider-wrap">
+          <button type="button" class="career-nav career-prev" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+
+          <div class="swiper career-swiper">
+            <div class="swiper-wrapper">
+              {approach.map((item)=>{
+                const title = item.fields?.heading;
+                const Image = item.fields?.image as any;
+                const ImageURL = Image?.fields?.file?.url;
+                const altText = Image?.fields?.title || "Service Image";
+
+                return(
+                  <div class="swiper-slide cfg-career-card">
+                    <div class="cfg-career-icon">
+                      {ImageURL && <img src={`https:${ImageURL}`} alt={altText} class="career-img" loading="lazy" />}
+                    </div>
+                    <h3>{title}</h3>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          <button type="button" class="career-nav career-next" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="career-pagination"></div>
+      </section>
+
+<script src="../../scripts/swiper.js"></script>

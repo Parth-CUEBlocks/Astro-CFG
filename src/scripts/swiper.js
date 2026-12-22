@@ -7,8 +7,8 @@ import 'swiper/css/pagination';
 
 export function initSliders() {
   // 1. Generic Top Slider
-  if (document.querySelector('.swiper:not(.testimonial-swiper):not(.partners-swiper):not(.clients-swiper):not(.perks-swiper)')) {
-    new Swiper('.swiper:not(.testimonial-swiper):not(.partners-swiper):not(.clients-swiper):not(.perks-swiper)', {
+  if (document.querySelector('.swiper:not(.testimonial-swiper):not(.partners-swiper):not(.clients-swiper):not(.perks-swiper):not(.career-swiper)')) {
+    new Swiper('.swiper:not(.testimonial-swiper):not(.partners-swiper):not(.clients-swiper):not(.perks-swiper):not(.career-swiper)', {
       modules: [Navigation, Pagination, Autoplay, A11y],
       loop: true,
       autoplay: {
@@ -214,6 +214,47 @@ export function initSliders() {
         992: {
           slidesPerView: 3,
           spaceBetween: 32,
+        },
+      },
+      a11y: {
+        prevSlideMessage: 'Previous perk',
+        nextSlideMessage: 'Next perk',
+      },
+    });
+  }
+
+  // 6. Career Page "We Care" Slider (no autoplay, no loop)
+  const careerSwiperEl = document.querySelector('.career-swiper');
+  if (careerSwiperEl && !careerSwiperEl.swiper) {
+    const block = careerSwiperEl.closest('.cfg-career-culture-block') || document;
+    new Swiper(careerSwiperEl, {
+      modules: [Navigation, Pagination, A11y],
+      loop: true,
+      slidesPerView: 1,
+      slidesPerGroup: 1,
+      spaceBetween: 20,
+      watchOverflow: true,
+      navigation: {
+        nextEl: block.querySelector('.career-next'),
+        prevEl: block.querySelector('.career-prev'),
+        disabledClass: 'career-nav-disabled',
+      },
+      pagination: {
+        el: block.querySelector('.career-pagination'),
+        clickable: true,
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 2,
+          slidesPerGroup: 2,
+          spaceBetween: 30,
+           
+        },
+        768: {
+          slidesPerView: 3,
+          slidesPerGroup: 3,
+          spaceBetween: 32,
+          loop: false,
         },
       },
       a11y: {

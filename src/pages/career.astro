@@ -5,69 +5,40 @@ import '../styles/career.less';
 import image1 from "../assets/page.career/career1.jpg";
 import image2 from "../assets/page.career/career-mobile.jpg";
 
+import { client } from "../../lib/contentful"; 
+import { documentToHtmlString } from '@contentful/rich-text-html-renderer';
+import Cueforgoodcareslider from '../components/servicepage/Cueforgoodcareslider.astro';
+const response =await client.getEntries({
+  content_type: "teamPageBanners"
+});
+
+const data = response.items[0].fields as any; 
+const herotopsection = data?.careerPageTopDetails ? documentToHtmlString(data?.careerPageTopDetails as any)  : "";
+const careerdesktopimage = data?.careerPageMiddleImageDesktop?.fields?.file?.url;
+const careermobileimage = data?.careerPageMiddleImageMobile?.fields?.file?.url;
+
+import { getSeoMetadata } from '../../lib/seo';
+
+const { title, description } = await getSeoMetadata(Astro.url.pathname, {
+  title: "Careers at CueForGood | Join a team focussed on using business as a Force for Good",
+  description: "Want to work with CueForGood? Join forces with us as we propel purpose-driven Ecommerces towards positive ROI and progressive growth.",
+});
 ---
 
-<Layout title="Careers at CueForGood | Join Our Team">
+<Layout title={title} description={description} pageClass="nofooter-blog career-page">
   <div class="cfg-career-outer-wrapper">
     <div class="cfg-career-inner-container">
       
-      <!-- INTRODUCTION SECTION -->
-      <section class="cfg-career-intro-section" aria-labelledby="cfg-career-heading">
-        <h1 id="cfg-career-heading" class="cfg-career-heading">Work With Us</h1>
-        <p class="cfg-career-intro-text">
-          With passion as its compass, CueForGood offers a platform with purpose. Our team of developers, designers, and online marketers reimagines eCommerce through creativity that outlasts each of us as individuals. We believe in coming to work with ideas that have whiffs of newness and a heart that feels like it is on a trip to La La Land.
-        </p>
-        <p class="cfg-career-intro-text">
-          While doing this, we build an environment that allows us to get away from the desks & get our creative juices flowing. If you're looking for a career that fuels your creativity in a company where you are more than just your job, CueForGood would love to hear from you.
-        </p>
+       <section class="cfg-career-intro-section" aria-labelledby="cfg-career-heading">
+        {herotopsection && <div class="cfg-career-intro"  set:html={herotopsection} />}
       </section>
-
       <hr class="cfg-career-divider" aria-hidden="true" />
+      
+      <Cueforgoodcareslider />
 
-      <!-- CULTURE & BENEFITS SECTION (SWIPER SLIDER) -->
-      <section class="cfg-career-culture-block" aria-labelledby="cfg-career-subheading">
-        <h2 id="cfg-career-subheading" class="cfg-career-subheading">We Care - Here's How</h2>
-        <p class="cfg-career-culture-description">
-          Thriving as a place for people and their ideas, we work towards elevating eCommerce businesses (both start-ups and established ones). As part of a close-knit team, we create opportunities that help each one of us flourish. But the best thing we do at CueForGood is care for our employees.
-        </p>
-
-        <!-- Perks Swiper Slider Container -->
-        <div class="swiper perks-swiper">
-          <div class="swiper-wrapper">
-            <!-- Remote-Friendly Work -->
-            <div class="swiper-slide cfg-career-perk-card">
-              <svg class="cfg-career-perk-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-              </svg>
-              <h3>Remote-Friendly Work</h3>
-            </div>
-
-            <!-- Competitive Salary -->
-            <div class="swiper-slide cfg-career-perk-card">
-              <svg class="cfg-career-perk-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.22.058a7.067 7.067 0 011.83.684c.548.283 1.17.283 1.718 0a7.07 7.07 0 011.83-.684l.22-.058M9 9.182l.22-.058a7.07 7.07 0 011.83-.684c.548-.283 1.17-.283 1.718 0a7.07 7.07 0 011.83.684l.22.058M12 3v18" />
-              </svg>
-              <h3>Competitive Salary</h3>
-            </div>
-
-            <!-- Maternity / Paternity Leave -->
-            <div class="swiper-slide cfg-career-perk-card">
-              <svg class="cfg-career-perk-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M12 18.75a6.75 6.75 0 110-13.5 6.75 6.75 0 010 13.5zM9.75 9.75h.008v.008H9.75V9.75zm4.5 0h.008v.008h-.008V9.75z" />
-              </svg>
-              <h3>Maternity/ Paternity Leave</h3>
-            </div>
-          </div>
-
-          <!-- Pagination dots populated dynamically by Swiper -->
-          <div class="swiper-pagination perks-pagination"></div>
-        </div>
-      </section>
-
-      <!-- OFFICE GALLERY -->
       <section class="cfg-career-gallery" aria-label="Office Gallery">
-        <img src={image1.src} alt="Collaborative meeting session at CueForGood" class="cfg-career-gallery-thumb desk " />
-        <img src={image2.src} alt="Collaborative meeting session at CueForGood" class="cfg-career-gallery-thumb mob" />
+        <img src={careerdesktopimage} alt="Collaborative meeting session at CueForGood" class="cfg-career-gallery-thumb desk " loading="lazy" />
+        <img src={careermobileimage} alt="Collaborative meeting session at CueForGood" class="cfg-career-gallery-thumb mob" loading="lazy" />
       </section>
 
       <!-- JOB OPENINGS SECTION -->
@@ -133,7 +104,7 @@ import image2 from "../assets/page.career/career-mobile.jpg";
           <div class="cfg-career-form-grid">
             <div class="cfg-career-upload-group">
               <label for="resume">Attachment (.png, .pdf, .txt, .doc)*</label>
-              <span style="font-size: 13px; color: #94a3b8;">Max size allowed-2 MB</span>
+              <span>Max size allowed-2 MB</span>
               <div class="cfg-career-file-wrapper">
                 <input type="file" id="resume" name="resume" accept=".png, .pdf, .txt, .doc" required aria-describedby="err-resume" />
               </div>
