@@ -3,13 +3,23 @@ import Layout from '../layouts/Layout.astro';
 import '../styles/404.less';
 ---
 
-<Layout title="Page Not Found | CueForGood">
+<Layout title="Page Not Found | CueForGood" description="The page you're looking for could not be found." pageClass="nofooter-blog nofooter-testimonial">
   <main class="error-404-container">
-    <section class="error-404-hero">
-      <div class="error-404-badge">404</div>
-      <h1 class="error-404-title">Page not found</h1>
-      <p class="error-404-text">Sorry, we couldn’t find the page you’re looking for.</p>
-      <a href="/" class="error-404-cta">Go back home</a>
+    <section class="error-page">
+      <div class="error-container">
+        <p class="error-eyebrow">It's a 404 Error</p>
+        <h1 class="error-title">The Page You're Looking For Could Not Be Found.</h1>
+
+        <p class="error-subtext">Now you might want to:</p>
+        <ul class="error-links">
+          <li><a href="/">Go back to the homepage</a></li>
+          <li><a href="/services">Find out about our services</a></li>
+          <li><a href="/cue-for-good">Get to know us a little better</a></li>
+          <li><a href="/career">Look at job opportunities at CueForGood</a></li>
+          <li><a href="https://www.cueforgood.com/blog/">Go to our Blog</a></li>
+          <li><a href="/contact">Get in touch with us</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 </Layout>

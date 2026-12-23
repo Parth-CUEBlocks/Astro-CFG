@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/404.less';
+
+import { getSeoMetadata } from '../../lib/seo';
+
+const { title, description } = await getSeoMetadata(Astro.url.pathname, {
+  title: "CueForGood: Magento Development, Website Design, Search Engine Optimization and Conversion Rate Optimization for eCommerce Stores | Digital Design and Marketing Agency",
+  description: "Meet the CueForGood team. Specialists in eCommerce design, development, and marketing, dedicated to helping purpose-driven brands grow online.",
+});
+
+---
+<Layout title={title} description={description} pageClass="nofooter-blog nofooter-testimonial">
+  <main class="error-404-container sitemap-page">
+    <section class="error-page">
+      <div class="error-container">
+        <h1 class="error-title">Sitemap</h1>
+        <ul class="error-links">
+                <li><h4>  <a href="/" id="first-focus-element" class= "focus-visible">Home</a> </h4></li>
+                <li><h4> <a href="/cue-for-good" class= "focus-visible">Cue for Good</a> </h4></li>
+                <li><h4> <a href="/team" class= "focus-visible">Team</a> </h4> </li>
+                <li>
+                  <h4> <a href="/services" class= "focus-visible">Services</a> </h4>
+                    <ul>
+                    <li><a href="/shopify" class= "focus-visible">Shopify</a> </li>
+                    <li><a href="/wordpress" class= "focus-visible">WordPress</a> </li>
+                    <li><a href="/magento" class= "focus-visible">Magento</a> </li>
+                    <li><a href="/web-accessibility-consultation-service" class= "focus-visible">Web Accessibility</a> </li>
+                     <li><a href="/organic-search" class= "focus-visible">Organic Search</a> </li>
+                     <li><a href="/paid-search/" class= "focus-visible">Digital Advertising</a> </li>
+                     <li><a href="/content" class= "focus-visible">Content Creation</a> </li>
+                      <li><a href="/php" class= "focus-visible">PHP</a> </li>
+                    <li><a href="/email-marketing" class= "focus-visible">Email Marketing</a> </li>
+                    <li><a href="/creative-design" class= "focus-visible">Creative Design</a> </li>
+                    <li><a href="/magento-1-to-shopify-migration-service" class= "focus-visible">Magento to Shopify Migration</a> </li>
+                      </ul>
+                </li>
+                <li><h4><a href="/work" class= "focus-visible">Our Work</a></h4></li>
+                <li><h4> <a href="/career" class= "focus-visible">Join CFG</a> </h4> </li>                
+                <li>
+                  <h4><a href="https://www.cueforgood.com/blog/" target="_blank" title="Opens in a new window" class= "focus-visible">Blog</a></h4></li>
+                <li>
+                  <h4><a href="/contact" class= "focus-visible">Contact</a></h4></li>
+              </ul>
+      </div>
+    </section>
+  </main>
+</Layout>
