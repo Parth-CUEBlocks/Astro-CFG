@@ -27,13 +27,13 @@ import sf from '../assets/web-accessibility/sf.png';
 import aha from '../assets/web-accessibility/aha.png';
 import sp from '../assets/web-accessibility/sp.png';
 
-import vl from '../assets/web-accessibility/vl.png';
-import pd from '../assets/web-accessibility/pd.png';
-import bab from '../assets/web-accessibility/bab.png';
-import bl from '../assets/web-accessibility/bl.png';
-import dd from '../assets/web-accessibility/dd.png';
-import awh from '../assets/web-accessibility/AWH.png';
-import hs from '../assets/web-accessibility/hs.png';
+import vl from '../assets/web-accessibility/vl.svg';
+import pd from '../assets/web-accessibility/petdoor.png';
+import bab from '../assets/web-accessibility/betty.png';
+import bl from '../assets/web-accessibility/bell.png';
+import dd from '../assets/web-accessibility/dddesign.png';
+import awh from '../assets/web-accessibility/anatomy.svg';
+import hs from '../assets/web-accessibility/herology.svg';
 import atg from '../assets/web-accessibility/atg.svg';
 
 const processSteps = [
@@ -74,13 +74,18 @@ const servicePlans = [
 ];
 
 const brandLogos = [vl, pd, bab, bl, dd, awh, hs, atg];
----
 
-<Layout
-  title="Web Accessibility Consultation for B Corps & Purpose-Led Brands | CueForGood"
-  description="Meet WCAG 2.1, ADA, EAA, and Section 508 standards. Our audits, remediation, and monitoring help purpose-led brands deliver inclusive digital experiences."
->
-  <div class="wac-page">
+
+import { getSeoMetadata } from '../../lib/seo';
+const { title, description } = await getSeoMetadata(Astro.url.pathname, {
+  title: "Web Accessibility Consultation for B Corps & Purpose-Led Brands | CueForGood",
+  description: "Meet WCAG 2.1, ADA, EAA, and Section 508 standards. Our audits, remediation, and monitoring help purpose-led brands deliver inclusive digital experiences.",
+});
+
+---
+<Layout title={title} description={description} pageClass="nofooter-blog nofooter-testimonial">
+
+  <div class="wac-page"> 
 
     <section class="wac-hero">
       <div class="page_width">
@@ -138,7 +143,7 @@ const brandLogos = [vl, pd, bab, bl, dd, awh, hs, atg];
       </div>
     </section>
 
-    <section class="wac-split reverse page_width">
+    <section class="wac-split reverse1 page_width">
       <div class="wac-split-media">
         <img src={woa.src} alt="Dashboard showing accessibility audit results and compliance metrics" />
       </div>
@@ -148,6 +153,7 @@ const brandLogos = [vl, pd, bab, bl, dd, awh, hs, atg];
         <a href="/contact" class="wac-btn">Book a Discovery Session</a>
       </div>
     </section>
+    <div class="regulations-separator" role="separator"></div>
 
     <section class="wac-process page_width">
       <div class="wac-process-media">
@@ -175,27 +181,31 @@ const brandLogos = [vl, pd, bab, bl, dd, awh, hs, atg];
         <h2>Full Accessibility Audit Workflow</h2>
         <p>Our workflow goes beyond surface checks, using WCAG-aligned benchmarks and real-world user scenarios to provide a roadmap for lasting compliance.</p>
         <div class="wac-accordion-grid">
-          {workflowSteps.map((s) => (
-            <details class="wac-accordion-item">
-              <summary class="wac-accordion-trigger">
-                <div class="wac-accordion-header">
-                  <div class="wac-accordion-icon"><img src={s.icon.src} alt="" loading="lazy" /></div>
-                  <div>
-                    <div class="wac-step-number">{s.step}</div>
-                    <h3>{s.title}</h3>
+          {[0, 1].map((col) => (
+            <div class="wac-accordion-col">
+              {workflowSteps.map((s, i) => i % 2 === col && (
+                <details class="wac-accordion-item" name="wac-workflow" style={`order: ${i}`}>
+                  <summary class="wac-accordion-trigger">
+                    <div class="wac-accordion-header">
+                      <div class="wac-accordion-icon"><img src={s.icon.src} alt="" loading="lazy" /></div>
+                      <div>
+                        <div class="wac-step-number">{s.step}</div>
+                        <h3>{s.title}</h3>
+                      </div>
+                    </div>
+                    <span class="wac-accordion-arrow"></span>
+                  </summary>
+                  <div class="wac-accordion-body">
+                    {s.description && <p>{s.description}</p>}
+                    <ul>
+                      {s.details.map((d) => <li set:html={d} />)}
+                    </ul>
+                    {s.secondary && s.secondary.map((desc) => <p class="wac-accordion-tools" set:html={desc} />)}
+                    {s.third && <p class="wac-accordion-tools">{s.third}</p>}
                   </div>
-                </div>
-                <span class="wac-accordion-arrow"></span>
-              </summary>
-              <div class="wac-accordion-body">
-                {s.description && <p>{s.description}</p>}
-                <ul>
-                  {s.details.map((d) => <li set:html={d} />)}
-                </ul>
-                {s.secondary && s.secondary.map((desc) => <p class="wac-accordion-tools" set:html={desc} />)}
-                {s.third && <p class="wac-accordion-tools">{s.third}</p>}
-              </div>
-            </details>
+                </details>
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -210,6 +220,7 @@ const brandLogos = [vl, pd, bab, bl, dd, awh, hs, atg];
         <div class="wac-audience-row">
           {targetAudiences.slice(0, 3).map((a) => (
             <article class="wac-audience-card">
+              <img src={a.icon.src} alt="" loading="lazy" width="75" height="75" />
               <h3>{a.title}</h3>
             </article>
           ))}
@@ -217,13 +228,14 @@ const brandLogos = [vl, pd, bab, bl, dd, awh, hs, atg];
         <div class="wac-audience-row">
           {targetAudiences.slice(3).map((a) => (
             <article class="wac-audience-card">
+              <img src={a.icon.src} alt="" loading="lazy" width="75" height="75" />
               <h3>{a.title}</h3>
             </article>
           ))}
         </div>
       </div>
     </section>
-
+    <div class="regulations-separator" role="separator"></div>
     <section class="wac-plans">
       <div class="page_width">
         <h2>Service Plans</h2>
@@ -279,12 +291,26 @@ const brandLogos = [vl, pd, bab, bl, dd, awh, hs, atg];
       </div>
     </section>
 
-    <section class="wac-final-cta">
-      <div class="page_width">
-        <h2>Make Us Part of the Impact</h2>
-        <p>Please <a href="/contact">share details</a> of your story &amp; project requirements</p>
+    <section class="impact-cta-section">
+      <div class="container-inner">
+        <div class="contactus-area">
+          <h2>Make Us Part of the Impact</h2>
+          <p>Please <a href="/contact" class="inline-cta-link">share details</a> of your story & project requirements</p>
+        </div>
       </div>
     </section>
 
   </div>
+  <script>
+    // Keep only one workflow accordion open at a time (fallback for browsers without <details name>)
+    const items = document.querySelectorAll<HTMLDetailsElement>('.wac-accordion-item');
+    items.forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (!item.open) return;
+        items.forEach((other) => {
+          if (other !== item && other.open) other.open = false;
+        });
+      });
+    });
+  </script>
 </Layout>

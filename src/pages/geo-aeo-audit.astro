@@ -1,9 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/geo-audit.less';
----
 
-<Layout title="Shopify Agency for B Corps & Purpose-Driven Brands | CueForGood">
+import { getSeoMetadata } from '../../lib/seo';
+const { title, description } = await getSeoMetadata(Astro.url.pathname, {
+  title: "Free GEO/AEO Visibility Audit for B Corps & Purpose Driven Brands | CueForGood",
+  description: "Find out if your brand is being recommended by ChatGPT, Gemini, Claude, Perplexity, and Google AI Overview. If you are a B Corps or a purpose driven business, get your free GEO/AEO visibility audit from CueForGood - delivered to your inbox within 48 hours.",
+});
+
+---
+<Layout title={title} description={description} pageClass="nofooter-blog nofooter-testimonial">
   <div class="geo-audit-page geo-aeo-audit">
     <section class="hero">
       <div class="hero-orb-r"></div>

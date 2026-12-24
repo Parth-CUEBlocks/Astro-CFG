@@ -41,12 +41,17 @@ const faqItems = [
   { q: "Do you optimise for one AI platform or all of them?", a: "All major platforms - but we tailor strategy to each. Perplexity prioritises authoritative, research-heavy sources with recent citations, making it ideal for brands with strong impact data. Gemini and AI Overviews heavily weight entity clarity and domain authority. ChatGPT favours semantic coherence and broad citation presence across the web. Each platform has different retrieval behaviours and we account for all of them." },
   { q: "Will our organic traffic drop?", a: "For informational content, very likely - and the data is sobering. AI Overviews now reduce clicks to top-ranked pages by 58% (Ahrefs, 2026), and click-through rates drop from 15% to 8% when an AI Overview appears for a keyword (Pew Research, 2025). Some brands that built their traffic on how-to and educational content have seen declines of 50–80%. The nuance is that the traffic surviving the AI filter tends to be far more qualified - those visitors already know what they need and are closer to a decision. We help you track both dimensions: what you're losing in volume and what you're gaining in intent quality and AI citation presence." },
 ];
----
 
-<Layout
-  title="Generative Engine Optimization(GEO) for B Corps & Purpose Driven Brands - CueForGood"
-  description="CueForGood helps B Corps and impact-led brands show up in AI search. From entity-based SEO to LLM-ready content, we make your values visible where it matters most."
->
+import { getSeoMetadata } from '../../lib/seo';
+const { title, description } = await getSeoMetadata(Astro.url.pathname, {
+  title: "Generative Engine Optimization(GEO) for B Corps & Purpose Driven Brands - CueForGood",
+  description: "CueForGood helps B Corps and impact-led brands show up in AI search. From entity-based SEO to LLM-ready content, we make your values visible where it matters most.",
+});
+
+---
+<Layout title={title} description={description} pageClass="nofooter-blog nofooter-testimonial">
+
+
   <div class="geo-page">
     <div class="page">
 
